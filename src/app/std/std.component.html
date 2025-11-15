@@ -1,0 +1,76 @@
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="fname">Fname</label>
+                    <input type="text" #fname class="form-control" id="fname">
+                </div>
+                <div class="form-group">
+                    <label for="lname">Lname</label>
+                    <input type="text" #lname class="form-control" id="lname">
+                </div>
+                <div class="form-group">
+                    <label for="email">email</label>
+                    <input type="text" #email class="form-control" id="email">
+                </div>
+                <div class="form-group">
+                    <label for="contact">Contact</label>
+                    <input type="text" #contact class="form-control" id="contact">
+                </div>
+
+                <button *ngIf="!isEdit" (click)="onAdd()" mat-raised-button color="primary" class="btn  btn-sm btn-block ">Add student</button>
+                 <button *ngIf="isEdit" (click)="onUpdate()"  mat-raised-button color="accent" class="btn btn-sm btn-block">Update student</button>
+                 <button *ngIf="isEdit" (click)="onCancel()"  mat-raised-button color="warn" class="btn btn-sm btn-block">Cancel</button>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <table class="table-responsive">
+                    <table class="table table-bordered" *ngIf="studentArr.length > 0 ; else noStd">
+                       <thead>
+                        <tr>
+                            <th>Sr.No</th>
+                            <th>Fname</th>
+                            <th>Lname</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Edit</th>
+                            <th>Remove</th>
+                            
+                        </tr>
+                       </thead>
+                       <tbody>
+                        <tr *ngFor="let std of studentArr; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{std.fname}} </td>
+                            <td>{{std.lname}}</td>
+                            <td>{{std.email}}</td>
+                            <td>{{std.contact}}</td>
+                            <td>
+                               <button (click)="onEdit(std)"   mat-mini-fab color="primary" aria-label="Example icon button with a delete icon">
+                               <mat-icon>edit</mat-icon></button>
+                            </td>                                
+                            
+                            <td>
+                                <button (click)="onRemove(std.stdId)"   mat-mini-fab color="warn" aria-label="Example icon button with a delete icon">
+                      <mat-icon>delete</mat-icon></button>
+                            </td>
+                        </tr>
+                       </tbody>
+                    </table>
+                
+                </table>
+
+                <ng-template #noStd>
+                  <p class="alert alert-info">NoT FOUND STUDENT DATA</p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
