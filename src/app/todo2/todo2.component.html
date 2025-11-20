@@ -1,0 +1,37 @@
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="todoItem">Todo Item</label>
+                    <input type="text" #todoItem class="form-control" id="todoItem">
+                </div>
+                <button  (click)="onAdd()" *ngIf="!isEdit" mat-raised-button color="primary" class="btn btn-sm btn-block">Add Todo</button>
+                <button  (click)="onUpdate()" *ngIf="isEdit" mat-raised-button color="accent" class="btn btn-sm btn-block">Update Todo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <ul class="list-group" *ngIf="todoArr.length > 0 ;else msg">
+                    <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let todo of todoArr">
+                        <strong>
+                            {{todo.todoItem}}
+                        </strong>
+
+                        <div>
+                            <button (click)="onEdit(todo)" mat-raised-button color="primary" class="btn btn-sm mr-2">Edit</button>
+                            <button (click)="onRemove(todo.todoId)" mat-raised-button color="warn" class="btn btn-sm">Remove</button>
+                        </div>
+                    </li>
+                </ul>
+
+                <ng-template #msg>
+                  <p class="alert alert-info">NO DATA FOUND</p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
